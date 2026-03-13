@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mi Primera Pokédex</title>
+    <style>
+        /* --- NUESTRAS ANIMACIONES MÁGICAS --- */
+
+        /* 1. Definimos los Fotogramas Clave (El Guion) */
+        @keyframes aparecerSuave {
+            0% {
+                opacity: 0; /* Invisible */
+                transform: translateY(20px); /* 20px más abajo */
+            }
+            100% {
+                opacity: 1; /* Totalmente visible */
+                transform: translateY(0); /* En su posición original */
+            }
+        }
+
+        /* 2. Creamos la "Clase" que activa la animación */
+        /* (Básicamente, a quién le ponemos la varita mágica) */
+        .animacion-entrada {
+            animation: aparecerSuave 0.5s ease-out; /* Nombre, duración (0.5seg), suavizado */
+        }
+        body {
+            background-color: crimson; /* Rojo Pokédex */
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        input {
+            padding: 10px;
+            font-size: 18px;
+            border-radius: 5px;
+            border: none;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 18px;
+            background-color: gold;
+            color: black;
+            font-weight: bold;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        #pantalla-pokemon {
+            background-color: white;
+            color: black;
+            width: 300px;
+            margin: 20px auto;
+            padding: 20px;
+            border-radius: 10px;
+            border: 5px solid black;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Pokédex Virtual 🔴⚪</h1>
+    
+    <input type="text" id="buscador" placeholder="Nombre o número...">
+    
+    <button onclick="buscarPokemon()">BUSCAR 🔍</button>
+
+    <div id="pantalla-pokemon">
+        <img id="foto-poke" src="" width="150" alt="?">
+        <h2 id="nombre-poke">Esperando datos...</h2>
+        <p id="tipo-poke">-</p>
+        
+        <div id="caja-stats" style="background-color: rgba(255, 255, 255, 0.3); border-radius: 10px; padding: 10px; margin-top: 15px;">
+            <p id="hp-poke">❤️ HP: -</p>
+            <p id="ataque-poke">⚔️ Ataque: -</p>
+            <p id="defensa-poke">🛡️ Defensa: -</p>
+        </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
